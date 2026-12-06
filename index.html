@@ -11,20 +11,21 @@ header h1{margin:10px 0 0;font-size:24px}
 header p{color:#F5D67A;margin:5px 0}
 .gold{background:#D4AF37;color:#2B0A12;padding:8px;text-align:center;font-weight:bold}
 .wrap{padding:16px;max-width:480px;margin:auto}
-.card{ background: linear-gradient(135deg, #FFD700, #F5C542); border:3px solid #5C0A1E; }
+.card{ background: linear-gradient(135deg, #FFD700, #F5C542); border:3px solid #5C0A1E; border-radius:16px; padding:14px; margin-bottom:14px; }
 .card img{width:100%;border-radius:12px;height:260px;object-fit:cover}
 h2{text-align:center !important;background:#5C0A1E !important;color:white !important;padding:14px 10px !important;border-radius:12px !important;border:2px solid #FFD700 !important;margin:8px 0 16px 0 !important;font-size:22px !important;}
 label{display:block;margin:10px 0 4px;font-weight:bold}
 select,input,textarea{width:100%;padding:12px;border-radius:10px;border:2px solid #FFD700;background:#5C0A1E !important;color:white !important;}
 select option{background:#5C0A1E;color:white;} input::placeholder,textarea::placeholder{color:#FFD9C0 !important;opacity:1;}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;font-size:17px;font-weight:bold;cursor:pointer;display:block;text-align:center;text-decoration:none;margin-top:10px}
 .btn-gold{background:#D4AF37;color:#2B0A12}
-.btn-green{background:#25D366;color:#fff;margin-top:10px}
+.btn-green{background:#25D366;color:#fff}
+.btn-dark{background:#5C0A1E;color:#fff;border:2px solid #FFD700}
 .total{background:#5C0A1E;color:#fff;border-radius:14px;padding:16px;text-align:center}
 .total b{font-size:28px;color:#F5D67A}
 .receipt{background:#FFFDF7;border:1px dashed #5C0A1E;padding:12px;border-radius:12px;white-space:pre-line;font-size:14px}
 .small{font-size:13px;color:#666}
 a{color:#5C0A1E}
-/* Cards médios lado a lado */
 .modelos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
 .modelo{margin:0;padding:10px}
 .modelo img{height:140px}
@@ -38,7 +39,7 @@ a{color:#5C0A1E}
 <h1>PODER DAS TRANÇAS</h1><p>Cabelos Naturais • Nagô • Solta</p>
 <p>📍 São Paulo • <a href="https://instagram.com/poder.das.trancas" style="color:#F5D67A">@poder.das.trancas</a></p>
 </header>
-<div class="gold">CALCULADOR + PEDIDO COM COMPROVANTE</div>
+<div class="gold">MONTE > AGENDE > PAGUE O SINAL > CONFIRME</div>
 <div class="wrap">
 
 <div class="modelos">
@@ -46,7 +47,6 @@ a{color:#5C0A1E}
 <img src="nago.jpg.jpg"><h2>1. Nagô - Já inclui 6 tranças</h2>
 <p><b>Sem jumbo:</b> R$140 • <b>Com jumbo:</b> R$180<br>Extra acima de 6: Reta +R$10 / Desenhada +R$15 por trança</p>
 </div>
-
 <div class="card modelo">
 <img src="solta.jpg.jpg"><h2>2. Solta - Só o quadrado define</h2>
 <p><b>Grande:</b> R$270 • <b>Médio:</b> R$300 • <b>Padrão:</b> R$380<br>Mínimo sem cachos: R$280</p>
@@ -97,14 +97,21 @@ Total Estimado
 <p class="small" style="text-align:center; color:white;">Pagamento do Sinal - 30% = R$ <span id="sinal">0,00</span></p>
 </div>
 
+<h2 style="margin-top:18px">Passo 2 - Agende Dia e Hora</h2>
+<p style="font-size:13px;text-align:center">Escolha dia e hora no app. Depois você volta aqui pra pagar o sinal.</p>
+<a class="btn btn-dark" href="https://calendly.com/poder-studioo/30min" target="_blank" onclick="return validar()">📅 AGENDAR DIA E HORA</a>
+</div>
+
 <div class="card">
 <h2>Pagamento do Sinal - 30%</h2>
 <p>1. Copie sua chave Pix:</p>
 <p><b>55103350840</b></p>
 <p>2. Pague o sinal no seu banco</p>
 <p>3. Depois clique aqui:</p>
-<button onclick="pagarSinal()" style="background: linear-gradient(45deg, #FFD700, #FFA500, #FFD700); color:#5a3d00; box-shadow: 0 0 20px #FFD700; border: 2px solid #fff3b0; font-weight:bold; padding:12px; border-radius:12px; width:100%;">✨💫 Já paguei o sinal 💫✨</button>
+<button onclick="confirmar()" style="background: linear-gradient(45deg, #FFD700, #FFA500, #FFD700); color:#5a3d00; box-shadow: 0 0 20px #FFD700; border: 2px solid #fff3b0; font-weight:bold; padding:12px; border-radius:12px; width:100%;">✨💫 Já paguei o sinal - Confirmar no WhatsApp 💫✨</button>
+<p class="small" style="text-align:center;margin-top:8px">Vai mandar só uma mensagem curta. A FOTO da referência você manda logo depois no WhatsApp.</p>
 </div>
+
 <div class="card" style="display:none">
 <h2>Comprovante do Pedido</h2>
 <div class="receipt" id="recibo">Preencha acima para gerar o comprovante.</div>
@@ -133,27 +140,30 @@ detalhe=`Solta - ${document.getElementById('quad').options[document.getElementBy
 }
 let atend=document.getElementById('atend').value;
 if(atend=='50'){ total+=50; detalhe+=` + Domicílio a partir de R$50`; } else { detalhe+=` - Atendimento no Studio`; }
-document.getElementById('totalTxt').innerText='R$ '+total.toFixed(2).replace('.',',');
-document.getElementById('detalhe').innerText=detalhe;
+let sinal = total * 0.30;
+document.getElementById('total').innerText = total.toFixed(2).replace('.',',');
+document.getElementById('sinal').innerText = sinal.toFixed(2).replace('.',',');
 let bairro=document.getElementById('bairro').value||'[preencher bairro]';
 let nome=document.getElementById('nome').value||'[nome]';
 let desc=document.getElementById('desc').value||'-';
-document.getElementById('recibo').innerText=`PODER DAS TRANÇAS - COMPROVANTE\nCliente: ${nome}\n${detalhe}\nBairro/Endereço: ${bairro}\nDescrição: ${desc}\nTOTAL: R$ ${total.toFixed(2).replace('.',',')}\nPix: CPF 55103350840\nWhats: (11) 94970-0583`;
-return {total,detalhe};
+let reciboEl = document.getElementById('recibo');
+if(reciboEl){ reciboEl.innerText=`PODER DAS TRANÇAS - COMPROVANTE\nCliente: ${nome}\n${detalhe}\nBairro/Endereço: ${bairro}\nDescrição: ${desc}\nTOTAL: R$ ${total.toFixed(2).replace('.',',')}\nSinal 30%: R$ ${sinal.toFixed(2).replace('.',',')}\nPix: 55103350840\nWhats: (11) 94970-0583`; }
+return {total,detalhe,sinal};
 }
-function enviar(){
+function validar(){
+let bairro=document.getElementById('bairro').value;
+if(!bairro){ alert('Escreve o bairro + endereço antes de agendar!'); return false; }
+return true;
+}
+function confirmar(){
 let r=calc();
 let bairro=document.getElementById('bairro').value;
-if(!bairro){ alert('Escreve o bairro + endereço antes de enviar!'); return; }
+if(!bairro){ alert('Escreve o bairro + endereço antes de confirmar!'); return; }
 let nome=document.getElementById('nome').value||'Cliente';
-let desc=document.getElementById('desc').value||'-';
-let msg=`Olá Poder das Tranças! Quero fechar meu pedido:%0A%0A*COMPROVANTE*%0ACliente: ${encodeURIComponent(nome)}%0A${encodeURIComponent(r.detalhe)}%0ABairro/Endereço: ${encodeURIComponent(bairro)}%0ADescrição: ${encodeURIComponent(desc)}%0ATOTAL: R$ ${r.total.toFixed(2).replace('.',',')}%0APix: CPF 55103350840`;
+let msg=`Oi Poder das Tranças! Agendei meu horário!%0A%0ACliente: ${encodeURIComponent(nome)}%0ABairro: ${encodeURIComponent(bairro)}%0ATOTAL: R$ ${r.total.toFixed(2).replace('.',',')} - Sinal 30%: R$ ${r.sinal.toFixed(2).replace('.',',')}%0AJá paguei o sinal! Vou mandar agora a FOTO da referência + comprovante!`;
 window.open(`https://wa.me/5511949700583?text=${msg}`,'_blank');
 }
 calc();
-  function pagarSinal(){
-alert("Sinal confirmado! Agora clica em Enviar Pedido no WhatsApp pra finalizar.");
-}
 </script>
 </body>
 </html>
