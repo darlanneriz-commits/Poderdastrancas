@@ -118,6 +118,43 @@ Total Estimado
 </div>
 
 <script>
+// --- SALVA TUDO AUTOMATICO ---
+function salvar(){
+  let dados = {
+    tipo: document.getElementById('tipo').value,
+    jumbo: document.getElementById('jumbo').value,
+    modelo: document.getElementById('modelo').value,
+    qtd: document.getElementById('qtd').value,
+    quad: document.getElementById('quad').value,
+    atend: document.getElementById('atend').value,
+    nome: document.getElementById('nome').value,
+    bairro: document.getElementById('bairro').value,
+    desc: document.getElementById('desc').value
+  };
+  localStorage.setItem('poder_trancas_pedido', JSON.stringify(dados));
+}
+function carregar(){
+  let salvo = localStorage.getItem('poder_trancas_pedido');
+  if(!salvo) return;
+  try{
+    let d = JSON.parse(salvo);
+    if(d.tipo) document.getElementById('tipo').value = d.tipo;
+    if(d.jumbo) document.getElementById('jumbo').value = d.jumbo;
+    if(d.modelo) document.getElementById('modelo').value = d.modelo;
+    if(d.qtd) document.getElementById('qtd').value = d.qtd;
+    if(d.quad) document.getElementById('quad').value = d.quad;
+    if(d.atend) document.getElementById('atend').value = d.atend;
+    if(d.nome) document.getElementById('nome').value = d.nome;
+    if(d.bairro) document.getElementById('bairro').value = d.bairro;
+    if(d.desc) document.getElementById('desc').value = d.desc;
+  }catch(e){}
+}
+// Salva toda vez que ela digitar ou trocar alguma coisa
+['tipo','jumbo','modelo','qtd','quad','atend','nome','bairro','desc'].forEach(id=>{
+  document.getElementById(id).addEventListener('input', salvar);
+  document.getElementById(id).addEventListener('change', salvar);
+});
+
 function calc(){
 let tipo=document.getElementById('tipo').value;
 document.getElementById('nagoBox').style.display=tipo=='nago'?'block':'none';
@@ -141,11 +178,13 @@ let sinal = total * 0.30;
 document.getElementById('total').innerText = total.toFixed(2).replace('.',',');
 document.getElementById('sinal').innerText = sinal.toFixed(2).replace('.',',');
 document.getElementById('sinal2').innerText = sinal.toFixed(2).replace('.',',');
+salvar();
 return {total,detalhe,sinal};
 }
 function validar(){
 let bairro=document.getElementById('bairro').value;
 if(!bairro){ alert('Escreve o bairro + endereço antes de agendar!'); return false; }
+salvar();
 return true;
 }
 function confirmar(){
@@ -154,8 +193,10 @@ let bairro=document.getElementById('bairro').value;
 if(!bairro){ alert('Escreve o bairro + endereço antes de confirmar!'); return; }
 let nome=document.getElementById('nome').value||'Cliente';
 let msg=`Oi Poder das Tranças! Agendei meu horário!%0A%0ACliente: ${encodeURIComponent(nome)}%0ABairro: ${encodeURIComponent(bairro)}%0ATOTAL: R$ ${r.total.toFixed(2).replace('.',',')} - Sinal 30%: R$ ${r.sinal.toFixed(2).replace('.',',')}%0AJá paguei o sinal! Vou mandar agora a FOTO da referência + comprovante!`;
+localStorage.removeItem('poder_trancas_pedido');
 window.open(`https://wa.me/5511949700583?text=${msg}`,'_blank');
 }
+carregar();
 calc();
 </script>
 </body>
