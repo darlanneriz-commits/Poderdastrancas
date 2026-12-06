@@ -25,6 +25,12 @@ select,input,textarea{width:100%;padding:12px;border-radius:10px;border:1px soli
 .receipt{background:#FFFDF7;border:1px dashed #5C0A1E;padding:12px;border-radius:12px;white-space:pre-line;font-size:14px}
 .small{font-size:13px;color:#666}
 a{color:#5C0A1E}
+/* Cards médios lado a lado */
+.modelos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.modelo{margin:0;padding:10px}
+.modelo img{height:140px}
+.modelo h2{font-size:15px;line-height:1.3}
+.modelo p{font-size:12px;line-height:1.4;margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -36,14 +42,16 @@ a{color:#5C0A1E}
 <div class="gold">CALCULADOR + PEDIDO COM COMPROVANTE</div>
 <div class="wrap">
 
-<div class="card">
+<div class="modelos">
+<div class="card modelo">
 <img src="nago.jpg.jpg"><h2>1. Nagô - Já inclui 6 tranças</h2>
 <p><b>Sem jumbo:</b> R$140 • <b>Com jumbo:</b> R$180<br>Extra acima de 6: Reta +R$10 / Desenhada +R$15 por trança</p>
 </div>
 
-<div class="card">
+<div class="card modelo">
 <img src="solta.jpg.jpg"><h2>2. Solta - Só o quadrado define</h2>
 <p><b>Grande:</b> R$270 • <b>Médio:</b> R$300 • <b>Padrão:</b> R$380<br>Mínimo sem cachos: R$280</p>
+</div>
 </div>
 
 <div class="card">
